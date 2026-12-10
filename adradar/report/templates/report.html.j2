@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdRadar Report · {{ cfg.industry }} · {{ cfg.start_date }} to {{ cfg.end_date }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--brand:#4F46E5;--brand-soft:#EEF2FF;
+--obs:#0369A1;--obs-bg:#E0F2FE;--calc:#047857;--calc-bg:#D1FAE5;--ai:#6D28D9;--ai-bg:#EDE9FE;--inf:#B45309;--inf-bg:#FEF3C7;--hyp:#BE185D;--hyp-bg:#FCE7F3;--err:#B91C1C;--err-bg:#FEE2E2;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
+header.top{background:#0B1020;color:#fff;padding:28px 32px 20px}
+header.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;font-size:15px;color:#C7D2FE}
+header.top h1{margin:10px 0 6px;font-size:26px;font-weight:700}
+header.top .sub{color:#A5B4FC;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;color:#E0E7FF}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 32px;display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500}
+nav.toc a:hover{color:var(--brand)}
+main{max-width:1180px;margin:0 auto;padding:24px 32px 64px}
+section{margin:28px 0}
+h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .num{background:var(--brand-soft);color:var(--brand);border-radius:8px;font-size:12px;padding:2px 8px}
+h3{font-size:15px;margin:18px 0 8px}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700}
+.kpi .l{color:var(--muted);font-size:12px}
+.badge{display:inline-block;font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px;text-transform:uppercase;letter-spacing:.3px}
+.b-observed{background:var(--obs-bg);color:var(--obs)}.b-calculated{background:var(--calc-bg);color:var(--calc)}
+.b-ai_classified{background:var(--ai-bg);color:var(--ai)}.b-inferred{background:var(--inf-bg);color:var(--inf)}
+.b-hypothesis{background:var(--hyp-bg);color:var(--hyp)}.b-error{background:var(--err-bg);color:var(--err)}.b-warning{background:var(--inf-bg);color:var(--inf)}
+.b-insufficient{background:#F1F5F9;color:#475569}
+ul.findings{list-style:none;padding:0;margin:0}
+ul.findings li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.findings li:last-child{border-bottom:none}
+.ids{color:var(--muted);font-size:12px;margin-top:3px}
+.muted{color:var(--muted)}
+table.tbl{border-collapse:collapse;width:100%;font-size:12.5px}
+table.tbl th{text-align:left;background:#F1F5F9;color:#334155;font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line);position:sticky;top:0}
+table.tbl td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top;max-width:340px;overflow-wrap:anywhere}
+.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}
+.banner{border-radius:12px;padding:14px 16px;margin:16px 0;font-weight:500}
+.banner.synthetic{background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.exp{border-left:4px solid var(--brand)}
+.exp .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.exp .score{background:var(--brand);color:#fff;border-radius:10px;padding:6px 10px;text-align:center;min-width:72px}
+.exp .score b{font-size:20px;display:block;line-height:1.1}
+.exp dl{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:12px 0 0}
+.exp dt{color:var(--muted);font-size:12px}
+.exp dd{margin:0}
+.ex{font-size:13px}
+.ex .meta{color:var(--muted);font-size:12px}
+.frames{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.frames figure{margin:0;text-align:center}
+.frames img{height:120px;width:auto;border-radius:6px;border:1px solid var(--line,#E2E8F0);display:block}
+.frames figcaption{font-size:11px;color:var(--muted)}
+.ex .labels span{display:inline-block;background:#F1F5F9;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0;font-size:11.5px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+@media (max-width:720px){main{padding:16px}header.top{padding:20px 16px}nav.toc{padding:10px 16px}.g2{grid-template-columns:1fr}.exp dl{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">◎ AdRadar <span style="font-weight:400;color:#818CF8">Competitive Creative Intelligence</span></div>
+  <h1>{{ cfg.industry|replace('_',' ')|title }} · competitive ad report</h1>
+  <div class="sub">{{ cfg.start_date }} to {{ cfg.end_date }}{% if cfg.market %} · {{ cfg.market }}{% endif %}{% if cfg.platform %} · {{ cfg.platform|title }}{% endif %} · mode: {{ cfg.mode.value|replace('_',' ') }}{% if cfg.focal_brand %} · focal brand: {{ cfg.focal_brand }}{% endif %}</div>
+  <div class="chips">
+    {% for c in cov.competitors %}<span class="chip">{{ c }}</span>{% endfor %}
+  </div>
+</header>
+<nav class="toc">
+  <a href="#s1">1 Summary</a><a href="#s2">2 Scope &amp; coverage</a><a href="#s3">3 Activity</a><a href="#s4">4 Profiles</a>
+  <a href="#s5">5 Creative intelligence</a><a href="#s6">6 Comparison</a><a href="#s7">7 Patterns</a><a href="#s8">8 Opportunities</a>
+  <a href="#s9">9 Experiments</a><a href="#s10">10 Evidence &amp; limitations</a>
+</nav>
+<main>
+{% if cov.synthetic_rows %}
+<div class="banner synthetic">⚠ This report includes {{ cov.synthetic_rows }} SYNTHETIC demo ads. It demonstrates the pipeline only and contains no real competitor findings.</div>
+{% endif %}
+
+<div class="legend"><b>Evidence labels:</b>
+  <span><span class="badge b-observed">Observed</span>copied from the ad</span>
+  <span><span class="badge b-calculated">Calculated</span>deterministic metric</span>
+  <span><span class="badge b-ai_classified">AI-classified</span>taxonomy label</span>
+  <span><span class="badge b-inferred">Inferred</span>interpretation</span>
+  <span><span class="badge b-hypothesis">Hypothesis</span>to be tested</span>
+</div>
+
+{% macro finding(f) -%}
+<li><span class="badge b-{{ f.provenance.value }}">{{ prov[f.provenance.value] }}</span>{% if f.evidence_level == 'insufficient' %}<span class="badge b-insufficient">Insufficient evidence</span>{% endif %}{{ f.statement }}
+{% if f.supporting_ad_ids or f.metric_refs %}<div class="ids">{% if f.supporting_ad_ids %}Ads: {{ f.supporting_ad_ids|join(', ') }}{% endif %}{% if f.metric_refs %}{% if f.supporting_ad_ids %} · {% endif %}Metrics: {{ f.metric_refs|join(', ') }}{% endif %}</div>{% endif %}</li>
+{%- endmacro %}
+
+<section id="s1">
+  <h2><span class="num">1</span>Executive summary</h2>
+  <p class="lead">The most important observations and the top-priority experiments.</p>
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="kpi"><div class="v">{{ cov.ads_selected }}</div><div class="l">ads analysed</div></div>
+    <div class="kpi"><div class="v">{{ cov.unique_creatives }}</div><div class="l">unique creatives</div></div>
+    <div class="kpi"><div class="v">{{ cov.competitors|length }}</div><div class="l">advertisers</div></div>
+    <div class="kpi"><div class="v">{{ experiments|length }}</div><div class="l">experiments proposed</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Key findings</h3><ul class="findings">{% for f in r.intel.key_findings %}{{ finding(f) }}{% endfor %}</ul></div>
+    <div class="card"><h3 style="margin-top:0">Highest-priority experiments</h3><ul class="findings">
+      {% for e in experiments[:3] %}<li><span class="badge b-hypothesis">Hypothesis</span><b>{{ e.title }}</b><div class="ids">ICE {{ e.priority_score }} · confidence {{ e.confidence_level }} · KPI {{ e.primary_kpi }}</div></li>{% else %}<li class="muted">No experiments generated.</li>{% endfor %}
+    </ul></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>Analysis scope and data coverage</h2>
+  <div class="grid g2">
+    <div class="card"><table class="tbl">
+      <tr><th>Competitors</th><td>{{ cov.competitors|join(', ') or '–' }}</td></tr>
+      <tr><th>Window</th><td>{{ cfg.start_date }} to {{ cfg.end_date }}</td></tr>
+      <tr><th>Market / platform</th><td>{{ cfg.market or 'all' }} / {{ cfg.platform or 'all' }}</td></tr>
+      <tr><th>Ads in dataset → in scope → selected</th><td>{{ cov.ads_in_dataset }} → {{ cov.ads_in_scope }} → {{ cov.ads_selected }}</td></tr>
+      <tr><th>Creative format routing</th><td>{% for k,v in cov.creative_routes.items() %}{{ k|replace('_',' ') }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+      <tr><th>Media analysed (multimodal)</th><td>{{ cov.with_media_analysed }} ads analysed from images / frames ({{ cov.with_media_prepared }} had media prepared); {{ cov.audio_transcribed }} audio transcripts</td></tr>
+      <tr><th>Successfully classified</th><td>{{ cov.ads_classified }} ({{ r.meta.classification_method|replace('_',' ') }}{% if r.meta.llm_model %}, {{ r.meta.llm_model }}{% endif %})</td></tr>
+      <tr><th>Unique creatives</th><td>{{ cov.unique_creatives }} ({{ r.ingest.variants_detected }} variants grouped, {{ r.ingest.exact_duplicates_removed }} exact duplicates removed)</td></tr>
+      <tr><th>Sources</th><td>{% for k,v in cov.sources.items() %}{{ k }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+      <tr><th>Collected</th><td>{{ cov.collection_dates[0] or 'not recorded' }}{% if cov.collection_dates[1] and cov.collection_dates[1] != cov.collection_dates[0] %} to {{ cov.collection_dates[1] }}{% endif %}</td></tr>
+      <tr><th>Taxonomy</th><td>{{ r.meta.taxonomy }} v{{ r.meta.taxonomy_version }}</td></tr>
+    </table></div>
+    <div class="card"><h3 style="margin-top:0">Missing or inaccessible data</h3>
+      <ul>
+        <li>{{ cov.with_media_analysed }} of {{ cov.ads_selected }} ads were analysed from their actual image / frames; {{ cov.with_visual_notes }} have human observation notes or transcripts.</li>
+        {% if cov.media_problems %}<li>{{ cov.media_problems }} ads had media problems (missing file, extraction failure, audio not transcribed): see per-ad table.</li>{% endif %}
+        <li>{{ cov.video_ads_without_observation }} video ads were analysed from copy only.</li>
+        <li>{{ cov.active_unverifiable }} ads have unverifiable activity in the window.</li>
+        <li>{{ cov.missing_launch_date }} ads have no launch date.</li>
+        {% if r.ingest.rows_rejected %}<li>{{ r.ingest.rows_rejected }} import rows rejected by validation (see JSON export).</li>{% endif %}
+        {% if r.classification_failures %}<li>{{ r.classification_failures|length }} ads failed classification and are excluded from label metrics.</li>{% endif %}
+      </ul>
+      <h3>Label coverage (share unknown)</h3>{{ T.unknown|safe }}
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>Advertising activity overview</h2>
+  <p class="lead"><span class="badge b-calculated">Calculated</span>Counts of ads visible in the source. Visibility is not spend or reach.</p>
+  <div class="card scroll">{{ T.activity|safe }}</div>
+  <div class="grid g2"><div class="card">{{ figs.volume|safe }}</div><div class="card">{{ figs.format|safe }}</div></div>
+  <div class="card">{{ figs.timeline|safe }}</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>Competitor profiles</h2>
+  <div class="grid g2">
+  {% for p in r.intel.competitor_profiles %}
+    <div class="card"><h3 style="margin-top:0">{{ p.advertiser }}</h3><p>{{ p.summary }}</p>
+      {% if p.findings %}<ul class="findings">{% for f in p.findings[:5] %}{{ finding(f) }}{% endfor %}</ul>
+      {% elif p.distinctive_traits %}<ul>{% for t in p.distinctive_traits %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>Creative intelligence</h2>
+  <p class="lead"><span class="badge b-ai_classified">AI-classified</span>Shares are of classified ads with an informative label.</p>
+  <div class="grid g2">
+    {% if figs.hooks %}<div class="card">{{ figs.hooks|safe }}</div>{% endif %}
+    {% if figs.emotions %}<div class="card">{{ figs.emotions|safe }}</div>{% endif %}
+    {% if figs.concepts %}<div class="card">{{ figs.concepts|safe }}</div>{% endif %}
+    {% if figs.themes %}<div class="card">{{ figs.themes|safe }}</div>{% endif %}
+    <div class="card">{{ figs.cta|safe }}</div>
+  </div>
+  <h3>Representative ads</h3>
+  <div class="grid g2">
+  {% for x in examples %}
+    <div class="card ex"><div class="meta"><span class="badge b-observed">Observed</span>{{ x.advertiser }} · {{ x.ad_id }} · {{ x.format }} · launched {{ x.launch }}{% if x.synthetic %} · <b style="color:#B91C1C">synthetic</b>{% endif %}{% if x.url %} · <a href="{{ x.url }}" target="_blank" rel="noopener">source</a>{% endif %}</div>
+      {% if x.headline %}<div style="font-weight:600;margin-top:6px">{{ x.headline }}</div>{% endif %}
+      {% if x.text %}<div>{{ x.text }}</div>{% endif %}
+      <div class="labels"><span class="badge b-ai_classified">AI</span><span>hook: {{ x.hook }}</span><span>concept: {{ x.concept }}</span><span>emotion: {{ x.emotion }}</span></div>
+      {% if x.frames %}<div class="frames">{% for fr in x.frames %}<figure><img src="{{ fr.src }}" alt="{{ x.ad_id }} frame {{ fr.label }}" loading="lazy"><figcaption>{{ fr.label }}</figcaption></figure>{% endfor %}</div>{% endif %}
+      <div class="meta" style="margin-top:4px">Analysed from: {{ x.inputs }}{% if x.source %} · evidence: {{ x.source|replace("_", " ") }}{% endif %}{% if x.variants > 1 %} · {{ x.variants }} ads use this creative{% endif %}</div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>Competitive comparison</h2>
+  <div class="grid g2">
+    {% if figs.hook_heatmap %}<div class="card">{{ figs.hook_heatmap|safe }}</div>{% endif %}
+    <div class="card">{{ figs.diversity|safe }}</div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Shared vs. distinctive approaches</h3><p class="muted">cross_competitor = at least 20% of ads at 2 or more advertisers; competitor_specific = prominent at one advertiser only.</p><div class="scroll">{{ T.cross|safe }}</div></div>
+  <div class="card"><h3 style="margin-top:0">Cross-competitor observations</h3><ul class="findings">{% for f in r.intel.cross_competitor_observations %}{{ finding(f) }}{% else %}<li class="muted">None.</li>{% endfor %}</ul></div>
+  <div class="card"><h3 style="margin-top:0">Creative diversity</h3><p class="muted">Entropy 0 = all ads use one category; 1 = evenly spread.</p>{{ T.diversity|safe }}</div>
+  {% if T.focal %}<div class="card"><h3 style="margin-top:0">Focal brand gaps ({{ cfg.focal_brand }})</h3><div class="scroll">{{ T.focal|safe }}</div></div>{% endif %}
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>Patterns in this snapshot</h2>
+  <div class="card"><p class="muted">This run is a single observation window, so it shows what competitors are running now, not how that changed. <b>No trend claims are made from one snapshot.</b> Newly observed in this sample does not mean new to the market.</p></div>
+  <div class="card"><h3 style="margin-top:0">Competitor-specific approaches</h3><p class="muted">Prominent (20% or more of unique creatives) at exactly one advertiser.</p><div class="scroll">{{ T.specific|safe }}</div></div>
+  <div class="card"><h3 style="margin-top:0">Creative reuse</h3><p class="muted">How many ads re-use the same creative (same video or near-identical copy). Metrics count each creative once.</p><div class="scroll">{{ T.reuse|safe }}</div></div>
+  <div class="card"><h3 style="margin-top:0">Under-represented approaches in this sample</h3><p class="muted">Taxonomy values used by 5% of classified creatives or fewer. A gap in the sample, not proof of a market gap.</p><div class="scroll">{{ T.under|safe }}</div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">8</span>Growth opportunities</h2>
+  <div class="card"><ul class="findings">{% for f in r.growth.opportunities %}{{ finding(f) }}{% else %}<li class="muted">See experiments.</li>{% endfor %}</ul></div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">9</span>Recommended experiments</h2>
+  <p class="lead"><span class="badge b-hypothesis">Hypothesis</span>Ranked by ICE (Impact × Confidence × Ease / 10). Scores are decision-support estimates, not measured outcomes.</p>
+  <div class="card">{{ figs.ice|safe }}</div>
+  {% for e in experiments %}
+  <div class="card exp">
+    <div class="head"><div><div class="muted" style="font-size:12px">#{{ loop.index }} · {{ e.opportunity_type|replace('_',' ') }} · generated by {{ e.generated_by|replace('_',' ') }}</div><h3 style="margin:2px 0 0">{{ e.title }}</h3></div>
+      <div class="score"><b>{{ e.priority_score }}</b>ICE</div></div>
+    <dl>
+      <dt>Hypothesis</dt><dd>{{ e.hypothesis }}</dd>
+      <dt>Supporting observations</dt><dd><ul style="margin:0;padding-left:18px">{% for o in e.supporting_observations %}<li>{{ o }}</li>{% endfor %}</ul></dd>
+      <dt>Evidence ads</dt><dd>{{ e.supporting_ad_ids|join(', ') or 'none' }}</dd>
+      <dt>Opportunity</dt><dd>{{ e.growth_opportunity }}</dd>
+      <dt>Control</dt><dd>{{ e.control_variant }}</dd>
+      <dt>Treatment</dt><dd>{{ e.treatment_variant }}</dd>
+      <dt>Variable tested</dt><dd>{{ e.variable_tested }}</dd>
+      <dt>Audience hypothesis</dt><dd>{{ e.target_audience_hypothesis }}</dd>
+      <dt>KPIs</dt><dd>Primary: <b>{{ e.primary_kpi }}</b> · Secondary: {{ e.secondary_kpi }} · Guardrail: {{ e.guardrail_metric }}</dd>
+      <dt>Expected learning</dt><dd>{{ e.expected_learning }}</dd>
+      <dt>Assumptions</dt><dd>{{ e.assumptions|join(' ') }}</dd>
+      <dt>Risks / limitations</dt><dd>{{ e.risks|join(' ') }}</dd>
+      <dt>ICE</dt><dd>Impact {{ e.ice.impact }}: {{ e.ice.impact_why }}<br>Confidence {{ e.ice.confidence }} ({{ e.confidence_level }}): {{ e.ice.confidence_why }}<br>Ease {{ e.ice.ease }}: {{ e.ice.ease_why }}</dd>
+    </dl>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>Evidence and limitations</h2>
+  <div class="card"><h3 style="margin-top:0">Limitations</h3><ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul></div>
+  <div class="card"><h3 style="margin-top:0">Verification ({{ n_errors }} errors, {{ n_warnings }} warnings)</h3>
+    {% if issues %}<div class="scroll"><table class="tbl"><tr><th>Severity</th><th>Type</th><th>Where</th><th>Issue</th><th>Excerpt</th></tr>
+    {% for i in issues %}<tr><td><span class="badge b-{{ i.severity }}">{{ i.severity }}</span></td><td>{{ i.kind|replace('_',' ') }}</td><td>{{ i.location }}</td><td>{{ i.message }}</td><td>{{ i.excerpt }}</td></tr>{% endfor %}
+    </table></div>{% else %}<p>No unsupported claims, unknown ad ids, mismatched percentages or performance claims detected.</p>{% endif %}
+    {% if r.corrections %}<h3>Automatic corrections</h3><ul>{% for c in r.corrections %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div class="card"><h3 style="margin-top:0">Source advertisements</h3><div class="scroll">{{ T.ads|safe }}</div></div>
+</section>
+</main>
+<footer>Generated by AdRadar v{{ r.meta.adradar_version }} on {{ r.meta.run_at.strftime('%Y-%m-%d %H:%M') }}. Observed competitor activity is a competitive signal, not a measure of performance.</footer>
+</body>
+</html>

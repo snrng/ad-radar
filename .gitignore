@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+.env
+# raw video never goes in the repo; frames and metadata do
+*.mp4
+*.mov
+*.m4v
+data/demo_media/
+!tests/fixtures/*.webm
+.env.*
+!.env.example
+
+# Gemini answer cache (local only, can be large)
+data/cache/
+
+# Work in progress: held back until the Gemini run and evaluation are finished.
+# Delete these lines when you push the final results.
+data/raw/
+eval/labels.csv

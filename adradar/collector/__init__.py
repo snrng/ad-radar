@@ -1,0 +1,1 @@
+"""AdRadar collector step."""

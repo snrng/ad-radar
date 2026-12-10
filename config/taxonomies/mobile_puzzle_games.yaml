@@ -1,0 +1,24 @@
+# Industry pack: mobile puzzle / casual games.
+# Adds genre-specific values on top of the default taxonomy.
+name: mobile_puzzle_games
+version: "1.0"
+extends: default
+dimensions:
+  hook_category:
+    values:
+      fake_gameplay_puzzle: {description: "Pin-pull / rescue style puzzle that is not the core game loop.", keywords: [pull the pin, rescue, save the, "only 1%", lava]}
+      level_showcase: {description: Opens on a level being cleared with boosters / combos., keywords: [combo, booster, blast, clear the board, level]}
+  creative_concept:
+    values:
+      fake_puzzle_minigame: {description: "Rescue or pin-pull puzzle not representative of core match-3.", keywords: [rescue, pin, lava, save the king]}
+      booster_combo_showcase: {description: Big combos / power-ups as the hero., keywords: [combo, booster, rocket, bomb, blast]}
+      decoration_meta: {description: Renovation / decoration meta layer., keywords: [decorate, renovate, design, castle, mansion, garden]}
+      villain_or_rival: {description: Antagonist framing., keywords: [villain, rival, enemy, boss]}
+      sorting_matching_3d: {description: 3D object sorting / matching (e.g. goods triple-match)., keywords: [sort, match 3d, triple, goods, objects]}
+  messaging_themes:
+    values:
+      offline_play: {keywords: [offline, no wifi, no internet]}
+      no_ads_or_fair_play: {keywords: [no ads, fair, no paywall]}
+  offer_type:
+    values:
+      free_lives_or_boosters: {keywords: [free lives, unlimited lives, free boosters]}

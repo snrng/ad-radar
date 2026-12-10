@@ -1,0 +1,112 @@
+# AdRadar base creative taxonomy (industry-agnostic).
+# Industry packs extend this file with `extends: default` and may add values
+# to any dimension or add new dimensions. Keywords power the offline
+# rule-based classifier; the LLM classifier uses names + descriptions.
+name: default
+version: "1.0"
+dimensions:
+  hook_category:
+    multi: false
+    description: The device used in the first line / first seconds to stop the scroll.
+    values:
+      problem_solution: {description: Names a problem then shows the fix., keywords: [struggle, tired of, problem, fix, solve, stop, "no more"]}
+      curiosity: {description: Withholds information to provoke a question., keywords: ["you won't believe", secret, guess, "what happens", wait for it, "?"]}
+      challenge: {description: Dares the viewer to try or beat something., keywords: [can you, only, "% of people", bet you, try to, beat, challenge, "iq"]}
+      near_failure: {description: Shows someone almost failing / failing to provoke the urge to do it right., keywords: [almost, so close, fail, "oh no", "can't believe they"]}
+      satisfying_demo: {description: Oddly satisfying visuals, clean completion, ASMR., keywords: [satisfying, asmr, relaxing, oddly, perfect fit]}
+      before_after: {description: Contrasts a before and an after state., keywords: [before, after, transformation, results]}
+      storytelling: {description: Opens a narrative with characters or plot., keywords: [story, once, help, save, rescue, journey]}
+      product_demo: {description: Shows the product being used directly., keywords: [how it works, watch, see how, demo, features]}
+      emotional: {description: Leads with an emotional moment., keywords: [love, heart, miss, feel, cry]}
+      social_proof: {description: Leads with popularity, ratings or crowds., keywords: [million, "#1", top rated, players, users, customers, reviews, join]}
+      testimonial: {description: A person describes their own experience., keywords: ["i tried", "my experience", testimonial, "i was"]}
+      educational: {description: Teaches a tip or fact., keywords: [tip, how to, learn, did you know, guide]}
+      humor: {description: Leads with a joke or absurd moment., keywords: [lol, funny, joke, hilarious]}
+      lifestyle_aspiration: {description: Shows an aspirational lifestyle or identity., keywords: [dream, lifestyle, luxury, glow, confidence]}
+      offer_led: {description: Leads with a discount, gift or free item., keywords: [free, "% off", discount, sale, bonus, gift, deal, coins]}
+      urgency: {description: Leads with a deadline or scarcity., keywords: [act now, today only, ends soon, limited, last chance, ends, hurry]}
+      ugc_style: {description: Creator / phone-shot native style., keywords: [pov, "my", creator, tiktok, reaction]}
+  creative_concept:
+    multi: false
+    description: The core idea of the creative, at a level that repeats across ads.
+    values:
+      gameplay_or_product_in_use: {description: The product/gameplay is the hero., keywords: [play, gameplay, use, level]}
+      character_story: {description: A recurring character or narrative drives the ad., keywords: [king, character, save, help, story]}
+      fail_and_fix: {description: Someone fails, viewer is invited to do better., keywords: [fail, almost, "can you", help]}
+      comparison: {description: Product vs alternative or vs competitor., keywords: [vs, versus, compared, better than]}
+      promotion: {description: Ad exists to communicate an offer or event., keywords: [sale, event, free, bonus, "% off"]}
+      brand_or_lifestyle: {description: Brand world or lifestyle imagery without demo., keywords: [lifestyle, brand]}
+      testimonial_or_ugc: {description: Real-person or creator framing., keywords: [review, tried, creator, pov]}
+      feature_highlight: {description: One specific feature or new content., keywords: [new, update, feature, introducing]}
+      other: {description: Does not fit the above.}
+  emotional_appeal:
+    multi: false
+    description: Dominant emotion the ad tries to produce.
+    values:
+      relaxation: {keywords: [relax, calm, unwind, stress, chill]}
+      excitement: {keywords: [epic, exciting, thrill, action, "!"]}
+      achievement: {keywords: [win, master, beat, complete, level up, smart, brain]}
+      frustration_tension: {keywords: [fail, so close, almost, "oh no", stuck]}
+      humor: {keywords: [funny, lol]}
+      nostalgia: {keywords: [classic, remember, nostalgia]}
+      belonging: {keywords: [friends, team, together, join, community]}
+      fear_of_missing_out: {keywords: [limited, last chance, don't miss, ends]}
+      curiosity: {keywords: [secret, discover, mystery, guess]}
+      neutral_informational: {keywords: []}
+  messaging_themes:
+    multi: true
+    description: Recurring message themes (multi-label).
+    values:
+      fun_entertainment: {keywords: [fun, entertaining, enjoy]}
+      relaxation_stress_relief: {keywords: [relax, stress, calm, unwind]}
+      mental_challenge: {keywords: [brain, smart, iq, think, logic, puzzle]}
+      free_to_use: {keywords: [free, "no cost", "free to play"]}
+      rewards_progress: {keywords: [reward, coins, bonus, unlock, progress]}
+      social_competition: {keywords: [friends, team, compete, leaderboard]}
+      new_content_update: {keywords: [new, update, introducing, season, event]}
+      quality_premium: {keywords: [premium, quality, best, award]}
+      price_value: {keywords: [save, cheap, price, value, deal, "% off"]}
+      convenience_speed: {keywords: [easy, quick, fast, simple, minutes]}
+      popularity: {keywords: [million, "#1", top, popular, most played]}
+      self_improvement: {keywords: [improve, better you, confidence, learn]}
+  persuasion_techniques:
+    multi: true
+    values:
+      social_proof: {keywords: [million, players, users, reviews, "#1", rated]}
+      scarcity_urgency: {keywords: [limited, act now, today only, ends, hurry, last chance, "24 hours"]}
+      reciprocity_free_gift: {keywords: [free, gift, bonus]}
+      authority: {keywords: [expert, award, recommended]}
+      challenge_ego: {keywords: [can you, only, smart, "% of people", iq]}
+      curiosity_gap: {keywords: [secret, guess, "what happens", "?"]}
+      loss_aversion: {keywords: [don't miss, lose, before it's gone]}
+      none_observed: {keywords: []}
+  offer_type:
+    multi: false
+    values:
+      none_observed: {keywords: []}
+      free_product_or_trial: {keywords: [free, trial, "free to play", download free]}
+      discount: {keywords: ["% off", discount, sale, save]}
+      in_app_bonus: {keywords: [coins, bonus, boosters, lives, gems]}
+      limited_event: {keywords: [event, limited time, season]}
+      bundle_or_gift: {keywords: [gift, bundle]}
+  visual_style:
+    multi: false
+    description: Only classify from visual_notes / first_3s_notes. Otherwise unknown.
+    values:
+      gameplay_capture: {keywords: [gameplay, screen recording, board, level]}
+      animated_3d: {keywords: [3d, animated, cgi]}
+      animated_2d: {keywords: [2d, cartoon, illustration]}
+      live_action: {keywords: [live action, actor, person, real]}
+      ugc_phone: {keywords: [selfie, phone, creator, pov]}
+      static_graphic: {keywords: [static, banner, graphic]}
+      product_photography: {keywords: [product shot, photo, packshot]}
+      mixed: {keywords: [mix, split screen]}
+  narrative_structure:
+    multi: false
+    values:
+      hook_demo_cta: {keywords: []}
+      problem_agitate_solve: {keywords: [problem, struggle, fix]}
+      fail_then_win: {keywords: [fail, almost, then]}
+      story_arc: {keywords: [story, save, journey]}
+      single_frame: {keywords: []}
+      list_or_montage: {keywords: [montage, compilation, "top"]}

@@ -1,0 +1,44 @@
+# Settings for the optional Ad Library screenshot collector
+# (adradar/collector/ad_library_bot.py). Run it on your own machine:
+# facebook.com is not reachable from the cloud sandbox.
+#
+# Meta changes its page markup often. The bot finds ad cards by the visible
+# text "Library ID", not by CSS class names, so it should survive most
+# redesigns. If it stops finding cards, set card_selector to a CSS selector
+# that matches one ad card and re-run.
+
+search_url: >-
+  https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country={country}
+  &media_type=all&search_type=keyword_exact_phrase&q={query}
+  &start_date[min]={start}&start_date[max]={end}
+page_url: >-
+  https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country={country}
+  &media_type=all&search_type=page&view_all_page_id={page_id}
+  &start_date[min]={start}&start_date[max]={end}
+
+locale: en-US              # forces English labels so dates and "Library ID" parse
+card_selector: ""           # empty = find cards by the "Library ID" text
+library_id_regex: 'Library ID:?\s*(\d{6,})'
+started_regex: 'Started running on\s+([A-Z][a-z]{2,8}\.? \d{1,2},? \d{4}|\d{1,2} [A-Z][a-z]{2,8}\.? \d{4})'
+cookie_buttons:            # first visible match is clicked once
+  - "Allow all cookies"
+  - "Decline optional cookies"
+  - "Only allow essential cookies"
+cta_texts: ["Install now", "Install Now", "Play game", "Play Game", "Learn more", "Learn More", "Shop now", "Shop Now",
+            "Sign up", "Sign Up", "Download", "Use app", "Use App", "Get offer", "Get Offer", "Book now", "Watch more"]
+
+# Screenshot schedule for video ads (seconds). Later frames are added
+# automatically for videos longer than 4 s (3 frames spread after 3 s).
+hook_frames_s: [0, 0.5, 1, 1.5, 2, 3]
+extra_frames: 3
+
+# Politeness / low volume. Meta's terms restrict automated collection:
+# keep volume small, run rarely, and use the official API for metadata
+# where it is enough.
+max_cards_per_advertiser: 15
+max_scrolls: 12
+delay_s: [2.0, 4.5]          # random pause between cards and scrolls
+seek_timeout_ms: 8000
+navigation_timeout_ms: 45000
+device_scale_factor: 2      # sharper screenshots (2 = retina-like)
+ready_timeout_s: 60        # how long to wait for the first ad card after opening the page

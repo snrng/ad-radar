@@ -1,0 +1,25 @@
+# Industry pack: e-commerce, fashion and beauty. Shows that a new industry
+# needs only a YAML file, no code changes.
+name: ecommerce_fashion_beauty
+version: "1.0"
+extends: default
+dimensions:
+  hook_category:
+    values:
+      unboxing: {description: Opens on unpacking the product., keywords: [unbox, unboxing, haul, "what i got"]}
+      routine_or_grwm: {description: Get-ready-with-me / routine framing., keywords: [grwm, routine, "get ready", morning routine]}
+      ingredient_or_material_callout: {description: Leads with an ingredient or material claim., keywords: [ingredient, vitamin c, retinol, hyaluronic, organic cotton, linen, leather]}
+  creative_concept:
+    values:
+      try_on_or_application: {description: Product worn or applied on a person., keywords: [try on, wear, apply, swatch]}
+      lookbook_or_styling: {description: Outfits / styling ideas., keywords: [outfit, style, look, lookbook]}
+      founder_or_brand_story: {description: Founder or origin story., keywords: [founder, started, our story]}
+  messaging_themes:
+    values:
+      sustainability: {keywords: [sustainable, eco, recycled, organic, planet]}
+      inclusivity_fit: {keywords: [all sizes, every skin, inclusive, shade range, fit]}
+      clinical_proof: {keywords: [clinically, dermatologist, tested, proven results]}
+  offer_type:
+    values:
+      free_shipping: {keywords: [free shipping, free delivery]}
+      bundle_or_gift_with_purchase: {keywords: [gift with purchase, gwp, bundle, set]}
